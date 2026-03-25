@@ -1,0 +1,65 @@
+{
+  "timestamp": "2026-03-25T03-44-44-617Z",
+  "options": {
+    "users": true,
+    "games": true,
+    "settings": true,
+    "notifications": true,
+    "auditLogs": true
+  },
+  "data": {
+    "users": [
+      {
+        "notificationPreferences": {
+          "email": true,
+          "sms": false,
+          "push": true,
+          "critical": true,
+          "warning": true,
+          "info": false
+        },
+        "privacySettings": {
+          "showEmail": false,
+          "showOnlineStatus": true,
+          "showGameHistory": true
+        },
+        "settings": {
+          "theme": "dark",
+          "boardStyle": "classic",
+          "sounds": true,
+          "timeControl": "10+5"
+        },
+        "twoFactorAuth": {
+          "enabled": false
+        },
+        "_id": "69c354fc980c2178aa69353f",
+        "username": "Riyank",
+        "email": "riyank@gmail.com",
+        "phone": "1234567890",
+        "password": "$2b$10$pjKMhSgGUPYx9GtTDDhzPe/i18xVxLdH775vcO7PNpzkC5IGQARcq",
+        "elo": 1200,
+        "games": 0,
+        "wins": 0,
+        "losses": 0,
+        "draws": 0,
+        "status": "active",
+        "isShadowBanned": false,
+        "isVerified": true,
+        "fairPlayRiskScore": 0,
+        "averageAccuracy": 0,
+        "avatar": "",
+        "friends": [],
+        "blockedUsers": [],
+        "createdAt": "2026-03-25T03:22:36.226Z",
+        "updatedAt": "2026-03-25T03:23:05.699Z",
+        "__v": 0,
+        "city": "Local Command",
+        "country": "Internal Network",
+        "lastIp": "::1",
+        "lastLogin": "2026-03-25T03:23:05.699Z"
+      }
+    ],
+    "games": [],
+    "settings": []
+  }
+}

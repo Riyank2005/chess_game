@@ -1,0 +1,253 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Rajdhani:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 240 10% 4%;
+    --foreground: 0 0% 98%;
+    --card: 240 10% 6%;
+    --card-foreground: 0 0% 98%;
+    --popover: 240 10% 6%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 190 100% 50%;
+    /* Cyan Neon */
+    --primary-foreground: 0 0% 0%;
+    --secondary: 240 5% 15%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 240 5% 15%;
+    --muted-foreground: 240 5% 60%;
+    --accent: 260 100% 65%;
+    /* Purple Neon */
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 5% 15%;
+    --input: 240 5% 10%;
+    --ring: 190 100% 50%;
+    --radius: 0.75rem;
+
+    /* Semantic Colors */
+    --success: 142 76% 45%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+    --info: 190 100% 50%;
+    --info-foreground: 0 0% 0%;
+  }
+
+  .dark {
+    --background: 240 10% 4%;
+    --foreground: 0 0% 98%;
+    --card: 240 10% 6%;
+    --primary: 190 100% 50%;
+    --accent: 260 100% 65%;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsla(240, 5%, 30%, 0.5);
+    border-radius: 10px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsla(190, 100%, 50%, 0.5);
+  }
+
+  * {
+    @apply border-border;
+    scrollbar-width: thin;
+    scrollbar-color: hsla(190, 100%, 50%, 0.3) transparent;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Outfit', sans-serif;
+    background-color: #050510;
+    background-image:
+      radial-gradient(circle at 15% 50%, rgba(0, 198, 255, 0.08) 0%, transparent 25%),
+      radial-gradient(circle at 85% 30%, rgba(124, 58, 237, 0.08) 0%, transparent 25%),
+      linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 50px 50px, 50px 50px;
+    background-attachment: fixed;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+    opacity: 0.4;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: 'Rajdhani', sans-serif;
+    @apply uppercase tracking-wide font-bold;
+  }
+}
+
+@layer utilities {
+  .font-rajdhani {
+    font-family: 'Rajdhani', sans-serif;
+  }
+
+  /* Glassmorphism Cards */
+  .prism-card {
+    @apply relative overflow-hidden bg-[#0A0A12]/60 backdrop-blur-xl border border-white/[0.08];
+    box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.7);
+  }
+
+  .prism-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0) 100%);
+    z-index: 0;
+  }
+
+  /* Neon Text Gradients */
+  .prism-gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600;
+  }
+
+  /* Hex Grid Pattern Support */
+  .bg-grid-white {
+    background-size: 40px 40px;
+    background-image: linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  }
+
+  /* Gaming Button Styles */
+  .btn-gaming {
+    @apply relative overflow-hidden font-rajdhani font-bold tracking-widest uppercase transition-all duration-300;
+    background: linear-gradient(90deg, transparent 0%, rgba(0, 198, 255, 0.1) 50%, transparent 100%);
+    border: 1px solid rgba(0, 198, 255, 0.3);
+    color: #00C6FF;
+    text-shadow: 0 0 10px rgba(0, 198, 255, 0.5);
+  }
+
+  .btn-gaming:hover {
+    background: rgba(0, 198, 255, 0.15);
+    border-color: #00C6FF;
+    box-shadow: 0 0 20px rgba(0, 198, 255, 0.3);
+    text-shadow: 0 0 20px rgba(0, 198, 255, 0.8);
+  }
+
+  .btn-gaming-danger {
+    @apply relative overflow-hidden font-rajdhani font-bold tracking-widest uppercase transition-all duration-300;
+    background: linear-gradient(90deg, transparent 0%, rgba(239, 68, 68, 0.1) 50%, transparent 100%);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    color: #EF4444;
+    text-shadow: 0 0 10px rgba(239, 68, 68, 0.5);
+  }
+
+  .btn-gaming-danger:hover {
+    background: rgba(239, 68, 68, 0.15);
+    border-color: #EF4444;
+    box-shadow: 0 0 20px rgba(239, 68, 68, 0.3);
+  }
+
+  /* Animations */
+  @keyframes scanline {
+    0% {
+      transform: translateY(-100%);
+      opacity: 0;
+    }
+
+    50% {
+      opacity: 1;
+    }
+
+    100% {
+      transform: translateY(100%);
+      opacity: 0;
+    }
+  }
+
+  .animate-scanline {
+    animation: scanline 4s linear infinite;
+  }
+
+  @keyframes pulse-glow {
+
+    0%,
+    100% {
+      box-shadow: 0 0 15px rgba(0, 198, 255, 0.1);
+    }
+
+    50% {
+      box-shadow: 0 0 30px rgba(0, 198, 255, 0.3);
+    }
+  }
+
+  .glow-box {
+    animation: pulse-glow 3s infinite;
+  }
+
+  .text-shadow-neon {
+    text-shadow: 0 0 5px currentColor, 0 0 10px currentColor;
+  }
+
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Mobile Responsive Utilities */
+  @media (max-width: 768px) {
+    .prism-card {
+      @apply p-4;
+    }
+  }
+
+  /* Accessibility Improvements */
+  .focus-ring {
+    @apply focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background;
+  }
+
+  *:focus-visible {
+    @apply outline-none ring-2 ring-primary ring-offset-2 ring-offset-background;
+  }
+
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Connection status indicator */
+  .connection-status {
+    @apply inline-block w-2 h-2 rounded-full mr-2;
+  }
+
+  .connection-status.online {
+    @apply bg-success animate-pulse;
+  }
+
+  .connection-status.offline {
+    @apply bg-destructive;
+  }
+
+  .connection-status.connecting {
+    @apply bg-warning animate-pulse;
+  }
+}
